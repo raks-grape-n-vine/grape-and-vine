@@ -1,0 +1,83 @@
+# App Master Specification & Rules
+
+## 1. Non-Developer Workflow Rules for AI Assistant
+- **Complete Drop-In Code Only:** Always provide full, complete file code (100% ready to copy-paste). Never ask the user to find line numbers, tweak imports, or edit partial snippets.
+- **Zero Jargon:** Speak in clear, plain language. Avoid overly technical developer jargon.
+- **No Feature Loss / Regression:** Never remove existing functionality, modals, tabs, or components when updating layout or styling.
+- **Self-Contained Code:** All components must include built-in fallback data and styles so the app never crashes or shows empty/blank screens.
+
+---
+
+## 2. Tech Stack & Terminology Rules
+- **Framework:** Expo / React Native (iOS target)
+- **Styling:** Custom dark burgundy theme (`theme/colors.js`)
+- **Key Terminology:**
+  - **The Vault:** The marketplace/boutique where members browse, discover, and BUY fine wines.
+  - **My Cellar:** The member's private storage portfolio where acquired/gifted bottles are held until physical delivery/dispatch is requested.
+  - **Welcome Bottle / Gift:** Use "Welcome Bottle" or "Vault Gift" (NEVER use "Allocation").
+  - Use **"Private Collection"** or **"Provenance"** for subtitles.
+  - Use **"In Stock"** and **"Upcoming Releases"** for navigation toggles.
+  - Use **"Drinking Window"** instead of "Expiration".
+
+---
+
+## 3. Global Design, Colors & Theme
+- **App Vibe:** High-end, clean, luxury private wine vault aesthetic.
+- **Color Palette:**
+  - `Background`: `#120409` (Deep Rich Burgundy / Wine)
+  - `Card Background`: `#1A080F` (Darker Wine Accent)
+  - `Border Color`: `#3A1823` (Subtle Rose-Gold / Wine Tint)
+  - `Border Subtle`: `rgba(255, 255, 255, 0.08)`
+  - `Text Primary`: `#FFFFFF` (Crisp White)
+  - `Text Secondary`: `rgba(255, 255, 255, 0.7)` (Soft White / Off-White — NO GOLD)
+  - `Overlay Background`: `rgba(0, 0, 0, 0.85)`
+- **Action Prompts:** Clean, direct calls to action (e.g., *"TAP TO VIEW & PURCHASE →"* or *"CONFIRM SELECTION & CONTINUE →"*).
+
+---
+
+## 4. Onboarding & Welcome Flow Specification
+- **Sequence:**
+  1. `AgeGateScreen.js`: Age verification modal.
+  2. `WelcomeBottleScreen.js`: Header "CLAIM YOUR WELCOME BOTTLE". 4 selectable card choices (Red, White, Rosé, Sparkling) to select a free gift bottle.
+  3. `SignUpScreen.js`: User account registration.
+  4. `SubscriptionScreen.js`: Membership payment checkout.
+  5. `Transition Sequence`: Animated loading frames ("OPENING THE CELLAR DOOR..." -> "POURING TODAY'S RELEASE...").
+  6. `Completion`: Welcome bottle is deposited into `My Cellar`, and user lands on the main app dashboard.
+
+---
+
+## 5. Page-by-Page Specifications
+
+### Page 1: Featured Release Screen (`ReleaseScreen.js`)
+- **Header Subtitle:** `GRAPE 'N' VINE EXCLUSIVE`
+- **Main Title:** `FEATURED RELEASE`
+- **Hero Display:** High-resolution vintage display card with bottle/vineyard imagery.
+- **Ratings & Reviews Grid:** Critic scores (Robert Parker, James Suckling) + Vivino community ratings.
+- **Description & Tasting Notes:** Sensory notes, appellation details, and oak aging profile.
+- **Sticky Footer Action Bar:** Quantity selector (`- / +`), calculated total price, and white `BUY NOW` CTA button.
+
+### Page 2: Vault Screen (`VaultScreen.js`)
+- **Header Subtitle:** `PRIVATE COLLECTION` (Clean soft white, bold, uppercase, letter-spaced — NO GOLD).
+- **Main Title:** `OUR VAULT` (Crisp white, bold).
+- **Tab Navigation:** Segmented toggle between `IN STOCK (count)` and `UPCOMING RELEASES (count)`.
+- **Cards List:** Vintage, Producer Name, Appellation, Status Badge (`AVAILABLE IN VAULT` or `RELEASING [DATE]`), Metrics Grid (Rating, ABV/Body, Variety), and Spec Box (Price per Bottle & Drinking Window).
+- **Detail Modal (Popup) & Sticky Footer Rules:**
+  - Full tasting & provenance notes paragraph.
+  - **PERMANENT VISIBILITY:** The bottom action row (**Price, Quantity Counter `- / +`, and `BUY NOW` button**) MUST ALWAYS BE VISIBLE and sticky at the bottom of the modal so the user never has to scroll to find it.
+  - **In-Stock Mode:** Quantity adjuster, live total price update, scarcity progress bar, and white `BUY NOW` button.
+  - **Upcoming Mode:** Estimated price and `NOTIFY ME ON RELEASE` button (toggles to `✓ NOTIFICATION SET`).
+
+### Page 3: Scanner Screen (`ScannerScreen.js`)
+- **Header Subtitle:** `LABEL RECOGNITION`
+- **Main Title:** `WINE SCANNER`
+- **Tab Navigation:** Segmented toggle between `SCANNER` and `MY SCANS (count)`.
+- **UI Viewfinder:** Live camera preview framing box (`ALIGN BOTTLE LABEL INSIDE SQUARE`).
+- **Action CTA:** White `SCAN BOTTLE` button triggering label matching & OCR lookup.
+
+### Page 4: My Cellar Screen (`CellarScreen.js`)
+- **Header Subtitle:** `GRAPE 'N' VINE PORTFOLIO`
+- **Main Title:** `MY CELLAR`
+- **Vault Metrics Bar:** Total bottles stored, estimated portfolio market value (£), and vault climate status (`12.2°C CLIMATE OK`).
+- **Current Holdings:** List of stored allocations (Vintage, Bin #, In Vault bottle count).
+- **Physical Dispatch System:** Checkbox selection + quantity selectors per bottle to schedule physical dispatch from storage.
+- **Dispatch Bar:** Sticky footer displaying physical dispatch selection summary and `REQUEST DELIVERY` CTA button.

@@ -1,0 +1,8 @@
+{
+    "compilerOptions": {
+      "jsx": "react-native",
+      "allowJs": true,
+      "checkJs": false
+    },
+    "exclude": ["node_modules"]
+  }

@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+      "*.js": "javascriptreact",
+      "*.jsx": "javascriptreact"
+    },
+    "js/ts.validate.enabled": false
+  }
